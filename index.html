@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data:;">
+    <title>Solar Savings Calculator | Koku Solar VNM</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="emoji">☀️</span> Solar Savings Calculator</h1>
+            <p class="subtitle">Real-time savings calculation with Koku Solar VNM</p>
+            <button class="btn-icon" aria-label="Open user guide" data-action="guide">❓</button>
+        </header>
+
+        <div class="grid-layout">
+            <!-- LEFT SIDE: INPUTS -->
+            <div class="input-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><span class="emoji">👤</span> Your Name</h2>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="consumerName" placeholder="Enter your name" aria-label="Consumer name">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><span class="emoji">⚡</span> Quick Fill</h2>
+                    </div>
+                    <div class="input-group">
+                        <label for="avgUnits">
+                            <span class="emoji">💡</span> Monthly Average Units (Optional)
+                        </label>
+                        <input type="number" id="avgUnits" min="0" placeholder="e.g., 450" aria-label="Average monthly units" data-autofill="true">
+                        <p class="input-hint">Enter a value to auto-fill all months below</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><span class="emoji">📊</span> Monthly Consumption (kWh)</h2>
+                    </div>
+                    <div class="month-grid">
+                        <div class="month-input">
+                            <label for="jan">January</label>
+                            <input type="number" id="jan" min="0" value="200" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="feb">February</label>
+                            <input type="number" id="feb" min="0" value="400" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="mar">March</label>
+                            <input type="number" id="mar" min="0" value="400" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="apr">April</label>
+                            <input type="number" id="apr" min="0" value="400" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="may">May</label>
+                            <input type="number" id="may" min="0" value="900" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="jun">June</label>
+                            <input type="number" id="jun" min="0" value="900" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="jul">July</label>
+                            <input type="number" id="jul" min="0" value="400" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="aug">August</label>
+                            <input type="number" id="aug" min="0" value="400" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="sep">September</label>
+                            <input type="number" id="sep" min="0" value="400" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="oct">October</label>
+                            <input type="number" id="oct" min="0" value="400" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="nov">November</label>
+                            <input type="number" id="nov" min="0" value="400" data-month="true">
+                        </div>
+                        <div class="month-input">
+                            <label for="dec">December</label>
+                            <input type="number" id="dec" min="0" value="200" data-month="true">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: OUTPUTS -->
+            <div class="output-panel">
+                <div class="sticky-results">
+                    <div class="card results-card">
+                        <div class="card-header">
+                            <h2 class="card-title"><span class="emoji">💰</span> Your Savings</h2>
+                        </div>
+                        
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+
+                        <div class="results-grid">
+                            <div class="result-card">
+                                <div class="result-label">Average Monthly</div>
+                                <div class="result-value" id="avgConsumption">450</div>
+                                <div class="result-subtext">kWh per month</div>
+                            </div>
+                            <div class="result-card accent">
+                                <div class="result-label">Current MSEDCL Bill</div>
+                                <div class="result-value" id="currentBill">₹0</div>
+                                <div class="result-subtext">per month</div>
+                            </div>
+                            <div class="result-card success">
+                                <div class="result-label">With Koku Solar</div>
+                                <div class="result-value" id="vnmCost">₹0</div>
+                                <div class="result-subtext">per month</div>
+                            </div>
+                            <div class="result-card highlight">
+                                <div class="result-label"><span class="emoji">🎉</span> Monthly Savings</div>
+                                <div class="result-value" id="monthlySavings">₹0</div>
+                                <div class="result-subtext">You save every month!</div>
+                            </div>
+                        </div>
+
+                        <div class="projection-section">
+                            <h3><span class="emoji">📈</span> Long-Term Benefits</h3>
+                            <div class="results-grid compact">
+                                <div class="result-card secondary">
+                                    <div class="result-label">Annual Savings (Year 1)</div>
+                                    <div class="result-value" id="annualSavings">₹0</div>
+                                </div>
+                                <div class="result-card success">
+                                    <div class="result-label"><span class="emoji">🌟</span> 20-Year Total</div>
+                                    <div class="result-value" id="twentyYearSavings">₹0</div>
+                                </div>
+                            </div>
+                            <div class="prepaid-info">
+                                <span class="emoji">ℹ️</span> Annual prepaid: ₹<span id="annualPrepaid">0</span>
+                            </div>
+                        </div>
+
+                        <div class="breakdown-section">
+                            <button class="collapse-btn" data-collapse="detailsTable">
+                                <span class="emoji">📋</span> View Detailed Breakdown
+                            </button>
+                            <div class="collapse-content" id="detailsTable">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Slab (Units)</th>
+                                            <th>Rate</th>
+                                            <th>Units</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="slabBreakdown">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <dialog id="guideModal">
+            <h2><span class="emoji">📖</span> How to Use This Calculator</h2>
+            <p><strong>Quick Start:</strong></p>
+            <ul>
+                <li><strong>Enter your name</strong> (optional) at the top</li>
+                <li><strong>Quick Fill:</strong> Enter an average value to auto-fill all months</li>
+                <li><strong>Or manually adjust</strong> each month's consumption</li>
+                <li><strong>Results update automatically</strong> as you type!</li>
+            </ul>
+            <p><strong>Understanding Results:</strong></p>
+            <ul>
+                <li><strong>Current MSEDCL Bill:</strong> What you pay now</li>
+                <li><strong>With Koku Solar:</strong> What you'll pay with VNM</li>
+                <li><strong>Monthly Savings:</strong> Difference between the two</li>
+                <li><strong>20-Year Total:</strong> Projected savings over 20 years</li>
+            </ul>
+            <p><span class="emoji">💡</span> <strong>Note:</strong> Calculations include MSEDCL rate increases (+3%/year), Koku Solar decreases (-3%/year), and 1% degradation.</p>
+            <button class="btn-primary modal-close" data-action="closeModal">Got it! <span class="emoji">✨</span></button>
+        </dialog>
+
+        <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
